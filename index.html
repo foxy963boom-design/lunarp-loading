@@ -11,13 +11,13 @@
     background: #0d0f14; color: #fff;
   }
 
-  /* Фон с 3D-макетом карты и оружием (замени url('bg.jpg') на свою картинку, если загрузишь её в репозиторий) */
+  /* Задний фон со 2-го фото (bg.jpg) */
   .bg-layer {
     position: fixed; inset: -20px;
     background:
-      radial-gradient(circle at 50% 45%, rgba(20, 24, 34, 0.25) 0%, rgba(8, 10, 14, 0.88) 100%),
-      url('https://unsplash.com') center/cover no-repeat;
-    filter: contrast(1.08) brightness(0.85);
+      radial-gradient(circle at 50% 45%, rgba(12, 16, 26, 0.25) 0%, rgba(8, 10, 16, 0.85) 100%),
+      url('bg.jpg') center/cover no-repeat;
+    filter: contrast(1.06) brightness(0.88);
     animation: slowZoom 28s ease-in-out infinite alternate;
     z-index: 1;
   }
@@ -27,20 +27,19 @@
     to   { transform: scale(1.06); }
   }
 
-  /* Декоративная тактическая сетка поверх фона */
   .grid-overlay {
     position: fixed; inset: 0; z-index: 2;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
-  /* Верхняя панель соцсетей как на скриншоте */
+  /* Верхняя панель соцсетей */
   .top-socials {
     position: fixed; top: 26px; left: 50%; transform: translateX(-50%);
     z-index: 10; display: flex; gap: 36px; align-items: center;
-    background: rgba(12, 14, 20, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(12, 14, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 10px 28px; border-radius: 8px;
     backdrop-filter: blur(8px);
   }
@@ -54,43 +53,65 @@
     background: #fff; color: #111; font-weight: 900; font-size: 12px;
   }
 
-  /* Центральный логотип LUNA RP */
+  /* Центральный заголовок LUNA RP */
   .center-brand {
-    position: fixed; top: 18%; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 17%; left: 50%; transform: translateX(-50%);
     z-index: 5; text-align: center;
   }
   .center-brand h1 {
-    font-size: 64px; font-weight: 900; letter-spacing: 6px;
+    font-size: 66px; font-weight: 900; letter-spacing: 6px;
     text-transform: uppercase;
-    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
   }
   .center-brand h1 span { color: #ff4632; }
   .center-brand p {
     margin-top: 6px; font-size: 14px; letter-spacing: 4px;
-    text-transform: uppercase; color: rgba(255,255,255,0.75);
+    text-transform: uppercase; color: rgba(255,255,255,0.85);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
 
-  /* Левый нижний блок: ИДЁТ ЗАГРУЗКА */
+  /* Левый нижний блок: крутящийся логотип с 3-го фото + надпись ИДЁТ ЗАГРУЗКА снизу */
   .bottom-left {
     position: fixed; left: 42px; bottom: 38px; z-index: 10;
-    display: flex; align-items: center; gap: 14px;
-    background: rgba(12, 14, 20, 0.78);
-    border-left: 4px solid #ff4632;
-    padding: 12px 22px; border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center;
+    background: rgba(12, 14, 20, 0.82);
+    border: 1px solid rgba(130, 180, 255, 0.25);
+    border-bottom: 4px solid #64b5ff;
+    padding: 16px 24px; border-radius: 10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
   }
-  .spinner {
-    width: 18px; height: 18px;
-    border: 3px solid rgba(255,255,255,0.2);
-    border-top-color: #ff4632; border-radius: 50%;
-    animation: spin 0.9s linear infinite;
+
+  .logo-spin-wrap {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px rgba(100, 181, 255, 0.45);
+    margin-bottom: 12px;
+    background: #141926;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .logo-spin {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    animation: spin360 6s linear infinite;
+  }
+
+  @keyframes spin360 {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
   .status-title {
-    font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    font-size: 15px; font-weight: 800; letter-spacing: 1.8px;
+    text-transform: uppercase; text-align: center;
+    color: #ffffff;
   }
   .status-sub {
-    font-size: 12px; color: #a8b0c0; margin-top: 2px;
-    max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12px; color: #a8b5cc; margin-top: 4px;
+    max-width: 240px; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
   /* Правый нижний блок: Промокод + сегментированный прогресс-бар */
@@ -122,7 +143,6 @@
     padding: 1px 6px; border-radius: 4px;
   }
 
-  /* Сегментированный прогресс-бар как на скриншоте */
   .progress-box {
     background: rgba(14, 16, 22, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -158,19 +178,19 @@
   <div class="social-item"><span class="social-badge">TG</span> t.me/LunaRP_Gmod</div>
 </div>
 
-<!-- Логотип -->
+<!-- Центральный заголовок -->
 <div class="center-brand">
   <h1>LUNA <span>RP</span></h1>
   <p>DarkRP • Атмосфера криминального города</p>
 </div>
 
-<!-- Левый нижний статус -->
+<!-- Левый нижний блок с вращающимся логотипом LUNA RP -->
 <div class="bottom-left">
-  <div class="spinner"></div>
-  <div>
-    <div class="status-title">ИДЁТ ЗАГРУЗКА</div>
-    <div class="status-sub" id="status-text">Подключение к серверу LUNA RP...</div>
+  <div class="logo-spin-wrap">
+    <img src="logo.png" alt="LUNA RP" class="logo-spin">
   </div>
+  <div class="status-title">ИДЁТ ЗАГРУЗКА</div>
+  <div class="status-sub" id="status-text">Подключение к серверу LUNA RP...</div>
 </div>
 
 <!-- Правый нижний промокод и прогресс-бар -->
@@ -216,7 +236,6 @@
     });
   }
 
-  // Стандартные коллбэки Garry's Mod
   function SetFilesTotal(total) {
     filesTotal = total;
     recalcFiles();
@@ -245,11 +264,10 @@
 
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
     if (mapname) {
-      document.getElementById('status-text').textContent = 'Карта: ' + mapname + ' • Загрузка ресурсов...';
+      document.getElementById('status-text').textContent = 'Карта: ' + mapname + ' • Загрузка...';
     }
   }
 
-  // Плавная демонстрация прогресса, если файлы уже в кэше
   setTimeout(() => { if (filesTotal === 0) updateProgress(35); }, 1500);
   setTimeout(() => { if (filesTotal === 0) updateProgress(70); }, 3500);
 </script>
