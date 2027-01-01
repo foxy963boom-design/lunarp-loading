@@ -4,23 +4,26 @@
 <meta charset="UTF-8">
 <title>LUNA RP — Загрузка</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-family: Tahoma, Arial, sans-serif;
     background: #0d0f14; color: #fff;
   }
 
-  /* Контейнер слайд-шоу для 3 фонов */
-  .bg-slideshow {
+  /* Слайд-шоу через background-image (работает даже в самом старом GMod) */
+  #bg-slideshow {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
   }
 
   .bg-slide {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    object-fit: cover;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
     opacity: 0;
-    transition: opacity 1.5s ease-in-out;
+    -webkit-transition: opacity 1.2s ease-in-out;
+    transition: opacity 1.2s ease-in-out;
   }
 
   .bg-slide.active {
@@ -29,257 +32,169 @@
 
   .bg-vignette {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
-    background: radial-gradient(circle at 50% 45%, rgba(12, 16, 26, 0.25) 0%, rgba(8, 10, 16, 0.82) 100%);
+    background: -webkit-radial-gradient(center, ellipse cover, rgba(12,16,26,0.2) 0%, rgba(8,10,16,0.82) 100%);
   }
 
   /* Верхняя панель соцсетей */
   .top-socials {
-    position: fixed; top: 26px; left: 50%; transform: translateX(-50%);
-    z-index: 10; display: flex; gap: 36px; align-items: center;
-    background: rgba(12, 14, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 10px 28px; border-radius: 8px;
+    position: fixed; top: 24px; left: 50%; width: 680px; margin-left: -340px;
+    z-index: 10; text-align: center;
+    background: rgba(12, 14, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 10px 16px; border-radius: 8px;
   }
   .social-item {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 15px; font-weight: 600; letter-spacing: 0.3px; color: #f1f3f8;
+    display: inline-block; margin: 0 14px;
+    font-size: 14px; font-weight: bold; color: #f1f3f8;
   }
   .social-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 24px; height: 24px; border-radius: 5px;
-    background: #fff; color: #111; font-weight: 900; font-size: 12px;
+    display: inline-block; padding: 2px 6px; margin-right: 6px;
+    border-radius: 4px; background: #fff; color: #111; font-weight: 900; font-size: 11px;
   }
 
   /* Центральный заголовок LUNA RP */
   .center-brand {
-    position: fixed; top: 17%; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 18%; left: 0; width: 100%;
     z-index: 5; text-align: center;
   }
   .center-brand h1 {
-    font-size: 66px; font-weight: 900; letter-spacing: 6px;
+    font-size: 64px; font-weight: 900; letter-spacing: 5px;
     text-transform: uppercase;
-    text-shadow: 0 8px 32px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95);
   }
   .center-brand h1 span { color: #ff4632; }
   .center-brand p {
-    margin-top: 6px; font-size: 14px; letter-spacing: 4px;
-    text-transform: uppercase; color: rgba(255,255,255,0.88);
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    margin-top: 6px; font-size: 14px; letter-spacing: 3px;
+    text-transform: uppercase; color: #dce3f0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
   }
 
-  /* Левый нижний блок: крутящийся значок луны + надпись ИДЁТ ЗАГРУЗКА снизу */
+  /* Левый нижний блок с крутящейся луной */
   .bottom-left {
-    position: fixed; left: 42px; bottom: 52px; z-index: 10;
-    display: flex; flex-direction: column; align-items: center;
-    background: rgba(12, 14, 20, 0.86);
-    border: 1px solid rgba(130, 180, 255, 0.25);
+    position: fixed; left: 38px; bottom: 48px; width: 250px; z-index: 10;
+    text-align: center;
+    background: rgba(12, 14, 20, 0.88);
+    border: 1px solid rgba(130, 180, 255, 0.3);
     border-bottom: 4px solid #64b5ff;
-    padding: 16px 24px; border-radius: 10px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    padding: 16px 18px; border-radius: 10px;
   }
 
   .logo-spin-wrap {
-    width: 96px; height: 96px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 22px rgba(100, 181, 255, 0.45);
-    margin-bottom: 12px;
+    width: 92px; height: 92px; margin: 0 auto 12px auto;
+    border-radius: 50%; overflow: hidden;
+    box-shadow: 0 0 20px rgba(100, 181, 255, 0.5);
     background: #101522;
   }
 
   .logo-spin {
-    width: 158%; height: 158%;
-    object-fit: cover;
-    object-position: 43% 50%;
+    width: 100%; height: 100%;
+    background-image: url('https://github.io');
+    background-size: 158%;
+    background-position: 43% 50%;
+    -webkit-animation: spin360 6s linear infinite;
     animation: spin360 6s linear infinite;
   }
 
+  @-webkit-keyframes spin360 {
+    from { -webkit-transform: rotate(0deg); }
+    to   { -webkit-transform: rotate(360deg); }
+  }
   @keyframes spin360 {
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
   }
 
   .status-title {
-    font-size: 15px; font-weight: 800; letter-spacing: 1.8px;
-    text-transform: uppercase; text-align: center;
-    color: #ffffff;
+    font-size: 15px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #ffffff;
   }
   .status-sub {
     font-size: 12px; color: #a8b5cc; margin-top: 4px;
-    max-width: 240px; text-align: center;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Правый нижний блок поднят на bottom: 72px, чтобы стандартная полоска GMod не перекрывала его */
+  /* Правый нижний блок: только промокод (без лишней полоски) */
   .bottom-right {
-    position: fixed; right: 42px; bottom: 72px; z-index: 10;
-    width: 440px;
-  }
-  .promo-card {
-    background: rgba(14, 16, 22, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px; padding: 18px 22px; margin-bottom: 14px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+    position: fixed; right: 38px; bottom: 56px; width: 420px; z-index: 10;
+    background: rgba(14, 16, 22, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 4px solid #ff4632;
+    border-radius: 8px; padding: 18px 22px;
   }
   .promo-amount {
     display: inline-block;
     background: #ff4632; color: #fff;
-    font-size: 26px; font-weight: 900; letter-spacing: 1px;
-    padding: 6px 18px; border-radius: 5px;
-    box-shadow: 0 4px 18px rgba(255, 70, 50, 0.45);
+    font-size: 24px; font-weight: 900; letter-spacing: 1px;
+    padding: 6px 16px; border-radius: 5px;
     margin-bottom: 10px;
   }
   .promo-text {
-    font-size: 14px; font-weight: 700; line-height: 1.4;
+    font-size: 13px; font-weight: bold; line-height: 1.45;
     text-transform: uppercase; color: #e6e9f0;
   }
   .promo-code {
     color: #ff4632; font-weight: 900;
-    background: rgba(255, 70, 50, 0.15);
+    background: rgba(255, 70, 50, 0.18);
     padding: 1px 6px; border-radius: 4px;
-  }
-
-  .progress-box {
-    background: rgba(14, 16, 22, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 6px; padding: 12px 16px;
-  }
-  .progress-header {
-    display: flex; justify-content: space-between;
-    font-size: 12px; font-weight: 700; color: #b8c0d0;
-    margin-bottom: 8px; text-transform: uppercase;
-  }
-  .segments {
-    display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; height: 14px;
-  }
-  .seg {
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 2px; transition: background 0.2s, box-shadow 0.2s;
-  }
-  .seg.active {
-    background: #ffffff;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
   }
 </style>
 </head>
 <body>
 
-<!-- Слайд-шоу через теги img (гарантированно работает в GMod) -->
-<div class="bg-slideshow" id="bg-slideshow">
-  <img src="bg.jpg?v=3" class="bg-slide active" alt="">
-  <img src="bg2.jpg?v=3" class="bg-slide" alt="">
-  <img src="bg3.jpg?v=3" class="bg-slide" alt="">
+<div id="bg-slideshow">
+  <div class="bg-slide active" style="background-image: url('https://github.io');"></div>
+  <div class="bg-slide" style="background-image: url('https://github.io');"></div>
+  <div class="bg-slide" style="background-image: url('https://github.io');"></div>
 </div>
 <div class="bg-vignette"></div>
 
-<!-- Соцсети сверху -->
 <div class="top-socials">
-  <div class="social-item"><span class="social-badge">VK</span> https://vk.com</div>
+  <div class="social-item"><span class="social-badge">VK</span> vk.com</div>
   <div class="social-item"><span class="social-badge">DS</span> discord.gg/lunarp</div>
   <div class="social-item"><span class="social-badge">TG</span> t.me/LunaRP_Gmod</div>
 </div>
 
-<!-- Центральный заголовок -->
 <div class="center-brand">
   <h1>LUNA <span>RP</span></h1>
   <p>DarkRP • Атмосфера криминального города</p>
 </div>
 
-<!-- Левый нижний блок с вращающейся луной -->
 <div class="bottom-left">
   <div class="logo-spin-wrap">
-    <img src="moon.png?v=3" alt="LUNA RP" class="logo-spin">
+    <div class="logo-spin"></div>
   </div>
   <div class="status-title">ИДЁТ ЗАГРУЗКА</div>
   <div class="status-sub" id="status-text">Подключение к серверу LUNA RP...</div>
 </div>
 
-<!-- Правый нижний промокод и прогресс-бар -->
 <div class="bottom-right">
-  <div class="promo-card">
-    <div class="promo-amount">50 000$ БОНУС</div>
-    <div class="promo-text">
-      ВВОДИ ПРОМОКОД <span class="promo-code">LUNARP</span><br>
-      И ЗАБИРАЙ СТАРТОВЫЙ КАПИТАЛ В ИГРЕ
-    </div>
-  </div>
-
-  <div class="progress-box">
-    <div class="progress-header">
-      <span id="files-info">Подготовка файлов...</span>
-      <span id="percent-text">0%</span>
-    </div>
-    <div class="segments" id="segments-container"></div>
+  <div class="promo-amount">50 000$ БОНУС</div>
+  <div class="promo-text">
+    ВВОДИ ПРОМОКОД <span class="promo-code">LUNARP</span><br>
+    И ЗАБИРАЙ СТАРТОВЫЙ КАПИТАЛ В ИГРЕ
   </div>
 </div>
 
 <script>
   var slides = document.querySelectorAll('.bg-slide');
   var currentSlide = 0;
+
   setInterval(function() {
-    slides[currentSlide].classList.remove('active');
+    slides[currentSlide].className = 'bg-slide';
     currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-  }, 6000);
-
-  var segContainer = document.getElementById('segments-container');
-  var totalSegs = 25;
-  var segs = [];
-  for (var i = 0; i < totalSegs; i++) {
-    var d = document.createElement('div');
-    d.className = 'seg';
-    segContainer.appendChild(d);
-    segs.push(d);
-  }
-
-  var filesTotal = 0;
-  var filesNeeded = 0;
-
-  function updateProgress(pct) {
-    pct = Math.max(0, Math.min(100, Math.round(pct)));
-    document.getElementById('percent-text').textContent = pct + '%';
-    var activeCount = Math.round((pct / 100) * totalSegs);
-    for (var idx = 0; idx < segs.length; idx++) {
-      if (idx < activeCount) segs[idx].classList.add('active');
-      else segs[idx].classList.remove('active');
-    }
-  }
-
-  function SetFilesTotal(total) {
-    filesTotal = total;
-    recalcFiles();
-  }
-
-  function SetFilesNeeded(needed) {
-    filesNeeded = needed;
-    recalcFiles();
-  }
-
-  function recalcFiles() {
-    if (filesTotal > 0) {
-      var done = Math.max(0, filesTotal - filesNeeded);
-      var pct = (done / filesTotal) * 100;
-      document.getElementById('files-info').textContent = 'Файлов: ' + done + ' / ' + filesTotal;
-      updateProgress(pct);
-    }
-  }
+    slides[currentSlide].className = 'bg-slide active';
+  }, 4500);
 
   function SetStatusChanged(status) {
-    document.getElementById('status-text').textContent = status;
-    if (status.indexOf('Sending client info') !== -1) updateProgress(95);
-    if (status.indexOf('Starting Lua') !== -1) updateProgress(90);
-    if (status.indexOf('Mounting') !== -1) updateProgress(75);
+    document.getElementById('status-text').innerHTML = status;
   }
 
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
     if (mapname) {
-      document.getElementById('status-text').textContent = 'Карта: ' + mapname + ' • Загрузка...';
+      document.getElementById('status-text').innerHTML = 'Карта: ' + mapname;
     }
   }
-
-  setTimeout(function() { if (filesTotal === 0) updateProgress(35); }, 1500);
-  setTimeout(function() { if (filesTotal === 0) updateProgress(70); }, 3500);
 </script>
 </body>
 </html>
+
