@@ -11,33 +11,31 @@
     background: #0d0f14; color: #fff;
   }
 
-  /* Контейнер слайд-шоу для 3 фоновых картинок */
+  /* Контейнер слайд-шоу (совместимый со старым браузером GMod) */
   .bg-slideshow {
-    position: fixed; inset: 0; z-index: 1;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
   }
 
   .bg-slide {
-    position: absolute; inset: -25px;
+    position: absolute; top: -2%; left: -2%; width: 104%; height: 104%;
     background-size: cover;
-    background-position: center;
+    background-position: center center;
+    background-repeat: no-repeat;
     opacity: 0;
-    transform: scale(1.0);
-    transition: opacity 1.8s ease-in-out, transform 8s ease-out;
-    filter: contrast(1.06) brightness(0.88);
+    transition: opacity 1.6s ease-in-out;
   }
 
   .bg-slide.active {
     opacity: 1;
-    transform: scale(1.06);
   }
 
   .bg-vignette {
-    position: fixed; inset: 0; z-index: 2;
-    background: radial-gradient(circle at 50% 45%, rgba(12, 16, 26, 0.2) 0%, rgba(8, 10, 16, 0.85) 100%);
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+    background: radial-gradient(circle at 50% 45%, rgba(12, 16, 26, 0.25) 0%, rgba(8, 10, 16, 0.82) 100%);
   }
 
   .grid-overlay {
-    position: fixed; inset: 0; z-index: 3;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 3;
     background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
                       linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
     background-size: 48px 48px;
@@ -47,10 +45,9 @@
   .top-socials {
     position: fixed; top: 26px; left: 50%; transform: translateX(-50%);
     z-index: 10; display: flex; gap: 36px; align-items: center;
-    background: rgba(12, 14, 20, 0.78);
+    background: rgba(12, 14, 20, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.14);
     padding: 10px 28px; border-radius: 8px;
-    backdrop-filter: blur(8px);
   }
   .social-item {
     display: flex; align-items: center; gap: 10px;
@@ -75,19 +72,18 @@
   .center-brand h1 span { color: #ff4632; }
   .center-brand p {
     margin-top: 6px; font-size: 14px; letter-spacing: 4px;
-    text-transform: uppercase; color: rgba(255,255,255,0.85);
+    text-transform: uppercase; color: rgba(255,255,255,0.88);
     text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
 
-  /* Левый нижний блок: крутящийся значок луны (moon.png) + надпись ИДЁТ ЗАГРУЗКА снизу */
+  /* Левый нижний блок: крутящийся значок луны + надпись ИДЁТ ЗАГРУЗКА снизу */
   .bottom-left {
-    position: fixed; left: 42px; bottom: 38px; z-index: 10;
+    position: fixed; left: 42px; bottom: 52px; z-index: 10;
     display: flex; flex-direction: column; align-items: center;
-    background: rgba(12, 14, 20, 0.82);
+    background: rgba(12, 14, 20, 0.86);
     border: 1px solid rgba(130, 180, 255, 0.25);
     border-bottom: 4px solid #64b5ff;
     padding: 16px 24px; border-radius: 10px;
-    backdrop-filter: blur(8px);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
   }
 
@@ -124,13 +120,13 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Правый нижний блок: Промокод + сегментированный прогресс-бар */
+  /* Правый нижний блок поднят на bottom: 72px, чтобы стандартная полоска GMod не перекрывала его */
   .bottom-right {
-    position: fixed; right: 42px; bottom: 38px; z-index: 10;
+    position: fixed; right: 42px; bottom: 72px; z-index: 10;
     width: 440px;
   }
   .promo-card {
-    background: rgba(14, 16, 22, 0.86);
+    background: rgba(14, 16, 22, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px; padding: 18px 22px; margin-bottom: 14px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.65);
@@ -154,7 +150,7 @@
   }
 
   .progress-box {
-    background: rgba(14, 16, 22, 0.88);
+    background: rgba(14, 16, 22, 0.90);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 6px; padding: 12px 16px;
   }
@@ -178,11 +174,11 @@
 </head>
 <body>
 
-<!-- Слайд-шоу из 3 фонов -->
+<!-- Слайд-шоу из 3 фонов с полными ссылками -->
 <div class="bg-slideshow" id="bg-slideshow">
-  <div class="bg-slide active" style="background-image: url('bg.jpg');"></div>
-  <div class="bg-slide" style="background-image: url('bg2.jpg');"></div>
-  <div class="bg-slide" style="background-image: url('bg3.jpg');"></div>
+  <div class="bg-slide active" style="background-image: url('https://github.io');"></div>
+  <div class="bg-slide" style="background-image: url('https://github.io');"></div>
+  <div class="bg-slide" style="background-image: url('https://github.io');"></div>
 </div>
 <div class="bg-vignette"></div>
 <div class="grid-overlay"></div>
@@ -203,7 +199,7 @@
 <!-- Левый нижний блок с вращающейся луной -->
 <div class="bottom-left">
   <div class="logo-spin-wrap">
-    <img src="moon.png" alt="LUNA RP" class="logo-spin">
+    <img src="https://github.io" alt="LUNA RP" class="logo-spin">
   </div>
   <div class="status-title">ИДЁТ ЗАГРУЗКА</div>
   <div class="status-sub" id="status-text">Подключение к серверу LUNA RP...</div>
@@ -229,37 +225,35 @@
 </div>
 
 <script>
-  // Плавное переключение задних фонов каждые 7 секунд
-  const slides = document.querySelectorAll('.bg-slide');
-  let currentSlide = 0;
-  setInterval(() => {
+  var slides = document.querySelectorAll('.bg-slide');
+  var currentSlide = 0;
+  setInterval(function() {
     slides[currentSlide].classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add('active');
-  }, 7000);
+  }, 6000);
 
-  // Сегменты прогресс-бара
-  const segContainer = document.getElementById('segments-container');
-  const totalSegs = 25;
-  const segs = [];
-  for (let i = 0; i < totalSegs; i++) {
-    const d = document.createElement('div');
+  var segContainer = document.getElementById('segments-container');
+  var totalSegs = 25;
+  var segs = [];
+  for (var i = 0; i < totalSegs; i++) {
+    var d = document.createElement('div');
     d.className = 'seg';
     segContainer.appendChild(d);
     segs.push(d);
   }
 
-  let filesTotal = 0;
-  let filesNeeded = 0;
+  var filesTotal = 0;
+  var filesNeeded = 0;
 
   function updateProgress(pct) {
     pct = Math.max(0, Math.min(100, Math.round(pct)));
     document.getElementById('percent-text').textContent = pct + '%';
-    const activeCount = Math.round((pct / 100) * totalSegs);
-    segs.forEach((s, idx) => {
-      if (idx < activeCount) s.classList.add('active');
-      else s.classList.remove('active');
-    });
+    var activeCount = Math.round((pct / 100) * totalSegs);
+    for (var idx = 0; idx < segs.length; idx++) {
+      if (idx < activeCount) segs[idx].classList.add('active');
+      else segs[idx].classList.remove('active');
+    }
   }
 
   function SetFilesTotal(total) {
@@ -274,8 +268,8 @@
 
   function recalcFiles() {
     if (filesTotal > 0) {
-      const done = Math.max(0, filesTotal - filesNeeded);
-      const pct = (done / filesTotal) * 100;
+      var done = Math.max(0, filesTotal - filesNeeded);
+      var pct = (done / filesTotal) * 100;
       document.getElementById('files-info').textContent = 'Файлов: ' + done + ' / ' + filesTotal;
       updateProgress(pct);
     }
@@ -294,8 +288,8 @@
     }
   }
 
-  setTimeout(() => { if (filesTotal === 0) updateProgress(35); }, 1500);
-  setTimeout(() => { if (filesTotal === 0) updateProgress(70); }, 3500);
+  setTimeout(function() { if (filesTotal === 0) updateProgress(35); }, 1500);
+  setTimeout(function() { if (filesTotal === 0) updateProgress(70); }, 3500);
 </script>
 </body>
 </html>
